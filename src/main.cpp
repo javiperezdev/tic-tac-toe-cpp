@@ -28,8 +28,10 @@ int main() {
 
             int col = (int)mousePos.x / 200; 
             int row = (int)mousePos.y / 200;
-
-            board.setCell(col, row, 'X');
+            
+            if (board.getCell(col, row) == ' ') {
+                board.setCell(col, row, 'X');
+            }    
 
         }
 
