@@ -1,0 +1,30 @@
+#include "../include/Board.hpp"
+#include <stdexcept>
+
+Board::Board() {
+    clear();
+}  
+
+void Board::setCell(int x, int y, char shape) {
+    if (x >= 3 || x < 0 || y >= 3 || y < 0) {
+        throw std::out_of_range("The position accesed is not valid!");
+    }
+
+    board[x][y] = shape;
+}
+
+char Board::getCell(int x, int y) const {
+    if (x >= 3 || x < 0 || y >= 3 || y < 0) {
+        throw std::out_of_range("The position accesed is not valid!");
+    }
+    
+    return board[x][y];
+}
+
+void Board::clear() {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            board[i][j] = ' ';
+        }
+    }
+}

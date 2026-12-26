@@ -1,0 +1,2 @@
+- you have to put const when data doesn't get modified (methods, parameters and constants).
+- methods are defined outside from the class {}
