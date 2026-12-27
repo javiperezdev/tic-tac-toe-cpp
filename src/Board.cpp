@@ -5,12 +5,15 @@ Board::Board() {
     clear();
 }  
 
-void Board::setCell(int x, int y, char shape) {
+bool Board::setCell(int x, int y, char shape) {
     if (x >= 3 || x < 0 || y >= 3 || y < 0) {
         throw std::out_of_range("The position accesed is not valid!");
     }
-
-    board[x][y] = shape;
+    if (getCell(x, y) == ' ') {
+        board[x][y] = shape;
+        return true;
+    }    
+    return false;
 }
 
 char Board::getCell(int x, int y) const {
@@ -27,4 +30,14 @@ void Board::clear() {
             board[i][j] = ' ';
         }
     }
+
+    moves = 0;
+}
+
+void Board::addMove() {
+    moves++;
+}
+
+int Board::getMoves() const {
+    return moves;
 }

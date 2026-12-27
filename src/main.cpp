@@ -1,6 +1,6 @@
 #include "raylib.h"
 #include "../include/Board.hpp"
-#include <iostream>
+#include <cstdlib>
 
 int getCenteredDimension(int dimension) {
     switch (dimension) {
@@ -13,26 +13,43 @@ int getCenteredDimension(int dimension) {
     }
 }
 
+void play(Board& board) {
+    bool isOSet = false;
+
+    while (!isOSet) {
+        int randomX = rand() % 3;
+        int randomY = rand() % 3;
+
+        if (board.setCell(randomX, randomY, 'O')){
+            isOSet = true;
+            board.addMove();
+        }    
+    }    
+}
+
+bool isFull(Board& board) {
+    return (board.getMoves() >= 8);
+}
+
 int main() {
     InitWindow(600, 600, "Tic-Tac-Toe");
     SetTargetFPS(60);
 
     Board board = Board();
+    Texture2D xTexture = LoadTexture("assets/x.png");
+    Texture2D oTexture = LoadTexture("assets/o.png");
 
     while (!WindowShouldClose()) {
-        Texture2D xTexture = LoadTexture("assets/x.png");
-        Texture2D oTexture = LoadTexture("assets/o.png");
-
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
             Vector2 mousePos = GetMousePosition();
 
-            int col = (int)mousePos.x / 200; 
-            int row = (int)mousePos.y / 200;
+            int x = (int)mousePos.x / 200; 
+            int y = (int)mousePos.y / 200;
             
-            if (board.getCell(col, row) == ' ') {
-                board.setCell(col, row, 'X');
+            if (board.setCell(x, y, 'X') && !isFull(board)) {
+                board.addMove();
+                play(board); 
             }    
-
         }
 
         BeginDrawing();
@@ -61,10 +78,11 @@ int main() {
         }
         
         EndDrawing();
-        UnloadTexture(xTexture);
-        UnloadTexture(oTexture);
+        
     }
 
+    UnloadTexture(xTexture);
+    UnloadTexture(oTexture);
     CloseWindow();
     return 0;
 }

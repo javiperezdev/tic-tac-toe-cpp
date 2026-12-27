@@ -3,9 +3,12 @@
 class Board {
     private:
         char board[3][3];
+        int moves;
     public:
         Board(); 
-        void setCell(int x, int y, char shape);
+        bool setCell(int x, int y, char shape);
         char getCell(int x, int y) const;
         void clear();
+        void addMove();
+        int getMoves() const;
 };
