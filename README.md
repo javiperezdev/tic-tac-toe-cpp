@@ -1,20 +1,29 @@
-# Tic-Tac-Toe (C++)
+# Tic-Tac-Toe in C++
 
-A small Tic-Tac-Toe game in C++ with raylib, built against the issues and milestones in this repo.
+## Description
 
-## Requirements
+A Tic-Tac-Toe game written in C++ with raylib.
 
-- `g++` with C++17 and `gdb`
-- raylib 6.2 installed system-wide (e.g. installed from source into `/usr/local`)
+## Goal
 
-## Build & run
+Built to learn C++.
 
-- VS Code: `Ctrl+Shift+B` builds, `F5` builds and runs **Run Tic-Tac-Toe**.
-- Terminal: `./build/tic-tac-toe`
+## Preview
 
-## Roadmap
+![Player wins](docs/assets/PlayerWon.png)
 
-1. **A Window & Board You Can See** — window, build task, 3×3 grid
-2. **Interactive Clicking** — board state, X/O rendering, mouse input
-3. **A Playable Game vs. AI** — random AI, win/draw detection
-4. **Replayable & Smarter** — restart, AI that wins and blocks
+![AI wins](docs/assets/AiWon.png)
+
+![Draw](docs/assets/Draw.png)
+
+## How to run
+
+Requires `g++` with C++17 and raylib installed.
+
+```bash
+git clone https://github.com/javiperezdev/tic-tac-toe-cpp.git
+cd tic-tac-toe-cpp
+mkdir -p build
+g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o build/tic-tac-toe -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./build/tic-tac-toe
+```
