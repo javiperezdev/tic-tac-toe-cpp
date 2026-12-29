@@ -31,6 +31,7 @@ void Board::clear() {
         }
     }
 
+    gameOver = false;
     moves = 0;
 }
 
@@ -41,3 +42,17 @@ void Board::addMove() {
 int Board::getMoves() const {
     return moves;
 }
+
+bool Board::isFull() const {
+    return (getMoves() >= 9);
+}
+
+bool Board::isGameOver() const {
+    return gameOver;
+}
+
+void Board::setGameOver() {
+    gameOver = true;
+}
+
+

@@ -4,6 +4,7 @@ class Board {
     private:
         char board[3][3];
         int moves;
+        bool gameOver;
     public:
         Board(); 
         bool setCell(int x, int y, char shape);
@@ -11,4 +12,7 @@ class Board {
         void clear();
         void addMove();
         int getMoves() const;
+        bool isFull() const;
+        bool isGameOver() const;
+        void setGameOver();
 };
