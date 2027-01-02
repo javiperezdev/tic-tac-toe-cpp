@@ -8,6 +8,7 @@ class Board {
     public:
         Board(); 
         bool setCell(int x, int y, char shape);
+        void forceSetCell(int x, int y, char shape);
         char getCell(int x, int y) const;
         void clear();
         void addMove();
@@ -15,4 +16,5 @@ class Board {
         bool isFull() const;
         bool isGameOver() const;
         void setGameOver();
+        char checkGameOver();
 };
